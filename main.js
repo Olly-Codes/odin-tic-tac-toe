@@ -34,4 +34,35 @@ function cell() {
     return { addMarker, getValue };
 }
 
-console.log(gameBoard.printBoard());
+const gameController = (
+    (playerOne = "Player One", playerTwo = "Player Two") => {
+    const board = gameBoard;
+    const players = [
+        {
+            name: playerOne,
+            marker: "X",
+        },
+        {
+            name: playerTwo,
+            marker: "O",
+        },
+    ];
+
+    let activePlayer = players[0];
+
+    const getActivePlayer = () => activePlayer;
+
+    const switchPlayerTurn = () => {
+        activePlayer = activePlayer === players[0] ? players[1] : players[0];
+    };
+
+    const printNewRound = () => {
+        board.printBoard();
+        console.log((`${getActivePlayer().name}'s turn to play`));
+    };
+
+    return { getActivePlayer, printNewRound }
+
+})();
+
+const game = gameController;

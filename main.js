@@ -19,7 +19,11 @@ const gameBoard = (() => {
         console.log(boardCellValues);
     };
 
-    return { getBoard, printBoard };
+    const placeMarker = (row, column, playerMarker) => {
+        board[row][column].addMarker(playerMarker);
+    }
+
+    return { getBoard, printBoard, placeMarker };
 })();
 
 function cell() {
@@ -61,8 +65,19 @@ const gameController = (
         console.log((`${getActivePlayer().name}'s turn to play`));
     };
 
-    return { getActivePlayer, printNewRound }
+    const playRound = (row, column) => {
+        console.log(
+            `Placing ${getActivePlayer().name}'s marker into row ${row} and column ${column}`
+        );
+        board.placeMarker(row, column, getActivePlayer().marker);
+        switchPlayerTurn();
+        printNewRound();
+    }
+
+    return { getActivePlayer, printNewRound, playRound }
 
 })();
 
 const game = gameController;
+game.playRound(1, 2);
+game.playRound(1, 1);

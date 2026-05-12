@@ -12,7 +12,14 @@ const gameBoard = (() => {
 
     const getBoard = () => board;
 
-    return { getBoard }
+    const printBoard = () => {
+        const boardCellValues = board.map(
+            (row) => row.map((cell) => cell.getValue())
+        );
+        console.log(boardCellValues);
+    };
+
+    return { getBoard, printBoard };
 })();
 
 function cell() {
@@ -27,4 +34,4 @@ function cell() {
     return { addMarker, getValue };
 }
 
-console.log(gameBoard.getBoard());
+console.log(gameBoard.printBoard());

@@ -20,7 +20,15 @@ const gameBoard = (() => {
     };
 
     const placeMarker = (row, column, playerMarker) => {
-        board[row][column].addMarker(playerMarker);
+        const playerCell = board[row][column];
+
+        if (playerCell.getValue() !== " ") {
+            console.log("Marker already present");
+            return false;
+        }
+
+        playerCell.addMarker(playerMarker);
+        return true;
     }
 
     return { getBoard, printBoard, placeMarker };
@@ -69,7 +77,13 @@ const gameController = (
         console.log(
             `Placing ${getActivePlayer().name}'s marker into row ${row} and column ${column}`
         );
-        board.placeMarker(row, column, getActivePlayer().marker);
+        const placeMarker = board.placeMarker(row, column, getActivePlayer().marker);
+        
+        if(!placeMarker) {
+            printNewRound();
+            return;
+        }
+
         switchPlayerTurn();
         printNewRound();
     }

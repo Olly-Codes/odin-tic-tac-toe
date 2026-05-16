@@ -23,7 +23,6 @@ const gameBoard = (() => {
         const playerCell = board[row][column];
 
         if (playerCell.getValue() !== " ") {
-            console.log("Marker already present");
             return false;
         }
 
@@ -49,18 +48,25 @@ function cell() {
 const gameController = (
     (playerOne = "Player One", playerTwo = "Player Two") => {
     const board = gameBoard;
+    const winningCombos = [
+        [[0, 0], [0, 1], [0, 2]],
+        [[1, 0], [1, 1], [1, 2]],
+        [[2, 0], [2, 1], [2, 2]],
+
+        [[0, 0], [1, 0], [2, 0]],
+        [[0, 1], [1, 1], [2, 1]],
+        [[0, 2], [1, 2], [2, 2]],
+
+        [[0, 0], [1, 1], [2, 2]],
+        [[0, 2], [1, 1], [2, 0]],
+    ];
     const players = [
-        {
-            name: playerOne,
-            marker: "X",
-        },
-        {
-            name: playerTwo,
-            marker: "O",
-        },
+        { name: playerOne, marker: "X" },
+        { name: playerTwo, marker: "O" },
     ];
 
     let activePlayer = players[0];
+    let isGameOver = false;
 
     const getActivePlayer = () => activePlayer;
 
@@ -70,20 +76,48 @@ const gameController = (
 
     const printNewRound = () => {
         board.printBoard();
-        console.log((`${getActivePlayer().name}'s turn to play`));
+        if (!isGameOver) {
+            console.log((`${getActivePlayer().name}'s turn to play`));
+        }
     };
 
+    const checkForWinner = (playerMarker) => {
+            const currentBoard = board.getBoard();
+
+            return winningCombos.some((combo) => {
+                return combo.every(([row, column]) => {
+                    return currentBoard[row][column].getValue() === playerMarker;
+                });
+            });
+        }
+
     const playRound = (row, column) => {
+        if (isGameOver) {
+            console.log("The game is over!");
+            return;
+        }
+
         console.log(
             `Placing ${getActivePlayer().name}'s marker into row ${row} and column ${column}`
         );
-        const placeMarker = board.placeMarker(row, column, getActivePlayer().marker);
+
+        const placeMarker = board.placeMarker(
+            row, column, getActivePlayer().marker
+        );
         
         if(!placeMarker) {
+            console.log("Marker already present");
             printNewRound();
             return;
         }
 
+        if(checkForWinner(getActivePlayer().marker)) {
+            isGameOver = true;
+            board.printBoard();
+            console.log(`${getActivePlayer().name} wins!`);
+            return
+        }
+        
         switchPlayerTurn();
         printNewRound();
     }
@@ -93,5 +127,9 @@ const gameController = (
 })();
 
 const game = gameController;
-game.playRound(1, 2);
+game.playRound(2, 2);
+game.playRound(1, 0);
+game.playRound(0, 1);
 game.playRound(1, 1);
+game.playRound(0, 2);
+game.playRound(1, 2);

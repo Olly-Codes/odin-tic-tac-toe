@@ -53,6 +53,9 @@ function cell() {
     return { addMarker, getValue };
 }
 
+const playerOneName = prompt("Enter Name for Player 1 (X): ");
+const playerTwoName = prompt("Enter Name for Player 2 (O): ");
+
 const gameController = (
     (playerOne, playerTwo) => {
     const board = gameBoard;
@@ -146,7 +149,7 @@ const gameController = (
         resetGame
     }
 
-})();
+})(playerOneName, playerTwoName);
 
 const ScreenController = (() => {
     const game = gameController;

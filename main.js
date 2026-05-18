@@ -12,6 +12,14 @@ const gameBoard = (() => {
 
     const getBoard = () => board;
 
+    const resetBoard = () => {
+        for(let i = 0; i < rows; i++) {
+            for(let j = 0; j < columns; j++) {
+                board[i][j].addMarker(" ");
+            }
+        }
+    }
+
     const printBoard = () => {
         const boardCellValues = board.map(
             (row) => row.map((cell) => cell.getValue())
@@ -30,7 +38,7 @@ const gameBoard = (() => {
         return true;
     }
 
-    return { getBoard, printBoard, placeMarker };
+    return { getBoard, printBoard, placeMarker, resetBoard };
 })();
 
 function cell() {
@@ -46,7 +54,7 @@ function cell() {
 }
 
 const gameController = (
-    (playerOne = "Player One", playerTwo = "Player Two") => {
+    (playerOne, playerTwo) => {
     const board = gameBoard;
     const winningCombos = [
         [[0, 0], [0, 1], [0, 2]],
@@ -61,12 +69,18 @@ const gameController = (
         [[0, 2], [1, 1], [2, 0]],
     ];
     const players = [
-        { name: playerOne, marker: "X" },
-        { name: playerTwo, marker: "O" },
+        { name: playerOne || "Player One", marker: "X" },
+        { name: playerTwo || "Player Two", marker: "O" },
     ];
 
     let activePlayer = players[0];
     let isGameOver = false;
+
+    const resetGame = () => {
+        board.resetBoard();
+        activePlayer = players[0];
+        isGameOver = false;
+    }
 
     const getActivePlayer = () => activePlayer;
     const getGameState = () => isGameOver;
@@ -128,23 +142,17 @@ const gameController = (
         printNewRound, 
         playRound, 
         getBoard: board.getBoard,
-        getGameState
+        getGameState,
+        resetGame
     }
 
 })();
-
-// const game = gameController;
-// game.playRound(2, 2);
-// game.playRound(1, 0);
-// game.playRound(0, 1);
-// game.playRound(1, 1);
-// game.playRound(0, 2);
-// game.playRound(1, 2);
 
 const ScreenController = (() => {
     const game = gameController;
     const turnDiv = document.querySelector(".turn");
     const boardDiv = document.querySelector(".board");
+    const resetBtn = document.querySelector(".reset-btn");
 
     const updateScreen = () => {
         boardDiv.textContent = "";
@@ -196,7 +204,13 @@ const ScreenController = (() => {
         game.playRound(selectedRow, selectedColumn);
         updateScreen();
     }
+
+    function handleGameReset() {
+        game.resetGame();
+        updateScreen();
+    }
     boardDiv.addEventListener("click", handleBoardClick);
+    resetBtn.addEventListener("click", handleGameReset);
 
     updateScreen();
 })();

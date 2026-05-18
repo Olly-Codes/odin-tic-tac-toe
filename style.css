@@ -1,7 +1,37 @@
+*,
+*::before,
+*::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root {
+  --bg-dark: #333;
+  --grid-line: #8A9597;
+}
+
+
+/* ----- CONTAINER */
+.container {
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-dark);
+    color: #eee;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
 /* ----- BOARD */
 .board {
     width: 500px;
     height: 500px;
+    background-color: var(--grid-line);
 
     display: grid;
     grid-template-columns: repeat(3, 1fr);

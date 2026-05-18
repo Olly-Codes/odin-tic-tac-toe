@@ -69,6 +69,7 @@ const gameController = (
     let isGameOver = false;
 
     const getActivePlayer = () => activePlayer;
+    const getGameState = () => isGameOver;
 
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
@@ -126,7 +127,8 @@ const gameController = (
         getActivePlayer, 
         printNewRound, 
         playRound, 
-        getBoard: board.getBoard 
+        getBoard: board.getBoard,
+        getGameState
     }
 
 })();
@@ -150,8 +152,14 @@ const ScreenController = (() => {
         const board = game.getBoard();
         console.log(board)
         const activePlayer = game.getActivePlayer();
+        const gameState = game.getGameState();
 
-        turnDiv.textContent = `${activePlayer.name}'s turn...`;
+        console.log(gameState);
+        if (gameState) {
+            turnDiv.textContent = `${activePlayer.name} wins!`;
+        } else {
+            turnDiv.textContent = `${activePlayer.name}'s turn...`;
+        }
 
         let rowIndex = 0;
         let count = 0;

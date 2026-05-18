@@ -122,14 +122,48 @@ const gameController = (
         printNewRound();
     }
 
-    return { getActivePlayer, printNewRound, playRound }
+    return { 
+        getActivePlayer, 
+        printNewRound, 
+        playRound, 
+        getBoard: board.getBoard 
+    }
 
 })();
 
-const game = gameController;
-game.playRound(2, 2);
-game.playRound(1, 0);
-game.playRound(0, 1);
-game.playRound(1, 1);
-game.playRound(0, 2);
-game.playRound(1, 2);
+// const game = gameController;
+// game.playRound(2, 2);
+// game.playRound(1, 0);
+// game.playRound(0, 1);
+// game.playRound(1, 1);
+// game.playRound(0, 2);
+// game.playRound(1, 2);
+
+const ScreenController = (() => {
+    const game = gameController;
+    const turnDiv = document.querySelector(".turn");
+    const boardDiv = document.querySelector(".board");
+
+    const updateScreen = () => {
+        boardDiv.textContent = "";
+
+        const board = game.getBoard();
+        console.log(board)
+        const activePlayer = game.getActivePlayer();
+
+        turnDiv.textContent = `${activePlayer.name}'s turn...`;
+
+        board.forEach((row) => {
+            row.forEach((cell, index) => {
+                const cellBtn = document.createElement("button");
+                cellBtn.classList.add("cell");
+                cellBtn.dataset.column = index;
+                cellBtn.textContent = cell.getValue();
+                boardDiv.appendChild(cellBtn);
+            });
+        });
+    }
+
+    updateScreen();
+
+})();

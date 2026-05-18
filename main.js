@@ -153,17 +153,42 @@ const ScreenController = (() => {
 
         turnDiv.textContent = `${activePlayer.name}'s turn...`;
 
+        let rowIndex = 0;
+        let count = 0;
+        let cellCount = [];
+
         board.forEach((row) => {
-            row.forEach((cell, index) => {
+            let columnIndex = 0;
+            row.forEach((cell) => {
                 const cellBtn = document.createElement("button");
                 cellBtn.classList.add("cell");
-                cellBtn.dataset.column = index;
+                cellBtn.dataset.row = rowIndex;
+                cellBtn.dataset.column = columnIndex;
                 cellBtn.textContent = cell.getValue();
                 boardDiv.appendChild(cellBtn);
+                cellCount.push(count);
+                columnIndex++;
+                
             });
+
+            if(cellCount.length === 3) {
+                rowIndex = 1;
+            } else if (cellCount.length === 6) {
+                rowIndex = 2;
+            }
         });
     }
 
-    updateScreen();
+    function handleBoardClick(e) {
+        const selectedRow = e.target.dataset.row;
+        const selectedColumn = e.target.dataset.column;
 
+        if (!selectedRow || !selectedColumn) return;
+
+        game.playRound(selectedRow, selectedColumn);
+        updateScreen();
+    }
+    boardDiv.addEventListener("click", handleBoardClick);
+
+    updateScreen();
 })();

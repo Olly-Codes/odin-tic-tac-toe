@@ -10,6 +10,8 @@
 :root {
   --bg-dark: #333;
   --grid-line: #8A9597;
+  --btn-bg: #1e90ff;
+  --btn-bg-hover: hsl(210, 100%, 66%);
 }
 
 
@@ -24,6 +26,19 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.reset-btn {
+    padding: 12px 14px;
+    margin-top: 10px;
+    cursor: pointer;
+    border: transparent;
+    background-color: var(--btn-bg);
+    transition: .2s ease all;
+}
+
+.reset-btn:hover {
+    background-color: var(--btn-bg-hover);
 }
 
 

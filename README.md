@@ -6,6 +6,7 @@ An project focused on understadning the modular ways of creating a project. It i
 - 2 players can play
 
 ## What I learnt
-- Using objects to break down concepts
-- Functions and module patterns
-- Using IFFEs
+- IIFE and factory function patterns: Used the module pattern the intent on understanding how to control what is and isn't globally accessible
+- Seperation of game logic and DOM
+- State management
+- Game flow control
